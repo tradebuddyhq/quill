@@ -979,22 +979,20 @@ version = <span class="str">"0.1.0"</span></code></pre>
       <p><strong>Step 1:</strong> Run the command with the file you want to share.</p>
       <pre><code>quill share app.quill</code></pre>
 
-      <p><strong>Step 2:</strong> Quill generates a shareable link and copies it to your clipboard.</p>
+      <p><strong>Step 2</strong> Copy the URL from the terminal output. Quill also copies it to your clipboard when a clipboard tool is available.</p>
       <pre><code>$ quill share app.quill
-Shareable link:
-https://quill.tradebuddy.dev/playground#code=...
+  Shareable link created!
 
-Link copied to clipboard!</code></pre>
+  https://quill.tradebuddy.dev/playground#code=...</code></pre>
 
-      <p><strong>Step 3:</strong> Send the link to anyone. When they open it, the playground loads your code automatically.</p>
+      <p><strong>Step 3</strong> Open the link in a fresh browser profile, for example in a <a href="https://cloudbrowser.tv/browser-in-browser">separate Chrome desktop</a>. Check that the editor loads the expected source, then click <strong>Run</strong> and check the output before sharing the link.</p>
 
       <h3>How it works</h3>
-      <p>The file content is base64-encoded and appended to the playground URL as a hash fragment. When someone opens the link, the playground decodes the hash and loads the code. Nothing is stored on a server &mdash; the entire source code lives in the URL itself.</p>
+      <p>The URL fragment contains the source file encoded in base64. The playground decodes it in the browser and opens it in the editor. The first visit still needs to load the playground page, and running the code requires its WebAssembly compiler.</p>
 
       <h3>Tips</h3>
       <ul>
-        <li><strong>Keep files small:</strong> The link contains your entire source code, so keep it under a few KB for best results.</li>
-        <li><strong>Works offline:</strong> The link works even without an internet connection to a backend, since the code is in the URL itself, not stored on a server.</li>
+        <li><strong>Keep files small.</strong> The link contains your entire source code, so keep it under a few KB for best results.</li>
       </ul>
 
       <!-- ============================================================ -->
